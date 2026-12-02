@@ -1,0 +1,453 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-02T12:00:00.000Z",
+  "__export_source": "clinica-veterinaria",
+  "resources": [
+    {
+      "_id": "wrk_backend",
+      "_type": "workspace",
+      "name": "Clínica Veterinária"
+    },
+    {
+      "_id": "fld_api",
+      "_type": "request_group",
+      "parentId": "wrk_backend",
+      "name": "api"
+    },
+    {
+      "_id": "fld_Usuario",
+      "_type": "request_group",
+      "parentId": "fld_api",
+      "name": "Usuario"
+    },
+    {
+      "_id": "req_Usuario_LOGIN",
+      "_type": "request",
+      "parentId": "fld_Usuario",
+      "name": "Login",
+      "method": "POST",
+      "url": "http://localhost:3000/usuario/login",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"login\": \"ana\",\n  \"senha\": \"senha123\"\n}"
+      }
+    },
+    {
+      "_id": "req_Usuario_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Usuario",
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/usuario/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Usuario_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Usuario",
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/usuario/buscar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Usuario_POST",
+      "_type": "request",
+      "parentId": "fld_Usuario",
+      "name": "Cadastrar",
+      "method": "POST",
+      "url": "http://localhost:3000/usuario/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"login\": \"string\",\n  \"senha\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_Usuario_PUT",
+      "_type": "request",
+      "parentId": "fld_Usuario",
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/usuario/atualizar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"login\": \"string\",\n  \"senha\": \"string\"\n}"
+      }
+    },
+    {
+      "_id": "req_Usuario_DELETE",
+      "_type": "request",
+      "parentId": "fld_Usuario",
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/usuario/excluir/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "fld_Tutor",
+      "_type": "request_group",
+      "parentId": "fld_api",
+      "name": "Tutor"
+    },
+    {
+      "_id": "req_Tutor_BUSCA",
+      "_type": "request",
+      "parentId": "fld_Tutor",
+      "name": "Pesquisar por nome ou id",
+      "method": "GET",
+      "url": "http://localhost:3000/tutor/listar?busca=termo",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Tutor_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Tutor",
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/tutor/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Tutor_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Tutor",
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/tutor/buscar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Tutor_POST",
+      "_type": "request",
+      "parentId": "fld_Tutor",
+      "name": "Cadastrar",
+      "method": "POST",
+      "url": "http://localhost:3000/tutor/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"cpf\": \"000.000.000-00\"\n}"
+      }
+    },
+    {
+      "_id": "req_Tutor_PUT",
+      "_type": "request",
+      "parentId": "fld_Tutor",
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/tutor/atualizar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"cpf\": \"000.000.000-00\"\n}"
+      }
+    },
+    {
+      "_id": "fld_Pet",
+      "_type": "request_group",
+      "parentId": "fld_api",
+      "name": "Pet"
+    },
+    {
+      "_id": "req_Pet_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Pet",
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/pet/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Pet_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Pet",
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/pet/buscar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Pet_POST",
+      "_type": "request",
+      "parentId": "fld_Pet",
+      "name": "Cadastrar",
+      "method": "POST",
+      "url": "http://localhost:3000/pet/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"tutorId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_Pet_PUT",
+      "_type": "request",
+      "parentId": "fld_Pet",
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/pet/atualizar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"string\",\n  \"tutorId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_Pet_DELETE",
+      "_type": "request",
+      "parentId": "fld_Pet",
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/pet/excluir/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "fld_Agendamento",
+      "_type": "request_group",
+      "parentId": "fld_api",
+      "name": "Agendamento"
+    },
+    {
+      "_id": "req_Agendamento_GET_ALL",
+      "_type": "request",
+      "parentId": "fld_Agendamento",
+      "name": "Listar",
+      "method": "GET",
+      "url": "http://localhost:3000/agendamento/listar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Agendamento_GET_ID",
+      "_type": "request",
+      "parentId": "fld_Agendamento",
+      "name": "Buscar",
+      "method": "GET",
+      "url": "http://localhost:3000/agendamento/buscar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    },
+    {
+      "_id": "req_Agendamento_POST",
+      "_type": "request",
+      "parentId": "fld_Agendamento",
+      "name": "Cadastrar",
+      "method": "POST",
+      "url": "http://localhost:3000/agendamento/cadastrar",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"data\": \"2027-01-15T13:00:00.000Z\",\n  \"petId\": 1\n}"
+      }
+    },
+    {
+      "_id": "req_Agendamento_PUT",
+      "_type": "request",
+      "parentId": "fld_Agendamento",
+      "name": "Atualizar",
+      "method": "PUT",
+      "url": "http://localhost:3000/agendamento/atualizar/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"data\": \"2027-01-20T14:30:00.000Z\"\n}"
+      }
+    },
+    {
+      "_id": "req_Agendamento_DELETE",
+      "_type": "request",
+      "parentId": "fld_Agendamento",
+      "name": "Excluir",
+      "method": "DELETE",
+      "url": "http://localhost:3000/agendamento/excluir/:id",
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer COLE_O_TOKEN_DO_LOGIN"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clínica Veterinária - Agendamentos</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="page-shell topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">CV</div>
+        <div>
+          <h1>Clínica Veterinária</h1>
+          <p>Sistema de agendamento</p>
+        </div>
+      </div>
+      <nav class="menu" aria-label="Menu principal">
+        <button class="menu-btn active" data-action="home">Home</button>
+        <button class="menu-btn" data-action="tutores">Tutores</button>
+        <button class="menu-btn" data-action="pets">Pets</button>
+        <button class="menu-btn danger" data-action="sair">Sair</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell main-content">
+    <section class="hero">
+      <div class="card hero-card">
+        <h2>Gerenciamento de Agendamentos</h2>
+        <p>Visualize os agendamentos da clínica organizados por mês, acompanhe o pet e o tutor responsável e atualize a data e o horário quando necessário.</p>
+      </div>
+      <aside class="card user-card">
+        <div class="user-label">Usuário logado</div>
+        <p class="user-name" id="usuario-nome">Carregando...</p>
+        <p class="user-meta" id="usuario-login"></p>
+      </aside>
+    </section>
+
+    <section class="card panel">
+      <div class="section-header">
+        <div>
+          <h3>Agendamentos</h3>
+          <p>Agrupados por mês, com os dados do pet e do tutor.</p>
+        </div>
+        <div class="toolbar">
+          <select id="filtro-mes" aria-label="Filtrar por mês">
+            <option value="">Todos os meses</option>
+          </select>
+          <button class="btn btn-secondary" id="btn-refresh-agendamentos">Atualizar lista</button>
+          <button class="btn btn-primary" id="btn-novo-agendamento">Novo agendamento</button>
+        </div>
+      </div>
+
+      <div id="app-feedback" class="feedback hidden"></div>
+
+      <div id="agendamento-form-wrap" class="form-card" hidden>
+        <h4 id="agendamento-form-title">Novo agendamento</h4>
+        <form id="agendamento-form">
+          <input type="hidden" id="agendamento-id">
+          <div class="grid-2">
+            <div class="field">
+              <label for="agendamento-data">Data e hora</label>
+              <input id="agendamento-data" type="datetime-local" required>
+            </div>
+            <div class="field">
+              <label for="agendamento-pet">Pet</label>
+              <select id="agendamento-pet" required></select>
+            </div>
+            <div class="field">
+              <label for="agendamento-usuario">Usuário responsável</label>
+              <input id="agendamento-usuario" type="text" disabled>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Salvar</button>
+            <button class="btn btn-secondary" type="button" id="btn-cancelar-agendamento">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Data e horário</th>
+              <th>Pet</th>
+              <th>Tutor</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="agendamentos-tbody"></tbody>
+        </table>
+      </div>
+      <div id="agendamentos-empty" class="empty-state" hidden>Nenhum agendamento cadastrado.</div>
+    </section>
+  </main>
+
+  <div class="modal-overlay" id="modal-tutores" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-tutores">
+      <div class="modal-header">
+        <div>
+          <h3 id="titulo-tutores">Gerenciamento de Tutores</h3>
+          <p>Cadastre, pesquise e edite tutores. O CPF é armazenado criptografado e exibido de forma parcial.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-tutores" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="tutor-feedback" class="feedback hidden"></div>
+        <div class="form-card">
+          <h4 id="tutor-form-title">Adicionar tutor</h4>
+          <form id="tutor-form">
+            <input type="hidden" id="tutor-id">
+            <div class="grid-2">
+              <div class="field">
+                <label for="tutor-nome">Nome</label>
+                <input id="tutor-nome" type="text" required maxlength="150" placeholder="Nome completo do tutor">
+              </div>
+              <div class="field">
+                <label for="tutor-cpf">CPF</label>
+                <input id="tutor-cpf" type="text" required maxlength="14" inputmode="numeric" placeholder="000.000.000-00">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Salvar tutor</button>
+              <button class="btn btn-secondary" type="button" id="btn-cancelar-tutor">Limpar</button>
+            </div>
+          </form>
+        </div>
+
+        <form class="search-row" id="tutor-busca-form">
+          <input id="tutor-busca" type="search" placeholder="Buscar tutor por nome ou id">
+          <button class="btn btn-primary" type="submit">Buscar</button>
+          <button class="btn btn-secondary" id="btn-limpar-busca-tutor" type="button">Limpar busca</button>
+        </form>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="tutores-tbody"></tbody>
+          </table>
+        </div>
+        <div id="tutores-empty" class="empty-state" hidden>Nenhum tutor encontrado.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-pets" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="titulo-pets">
+      <div class="modal-header">
+        <div>
+          <h3 id="titulo-pets">Gerenciamento de Pets</h3>
+          <p>Cadastre e consulte os pets. Todo pet deve estar associado a um tutor cadastrado.</p>
+        </div>
+        <button class="icon-btn" data-close-modal="modal-pets" aria-label="Fechar">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="pet-feedback" class="feedback hidden"></div>
+        <div class="form-card">
+          <h4 id="pet-form-title">Adicionar pet</h4>
+          <form id="pet-form">
+            <input type="hidden" id="pet-id">
+            <div class="grid-2">
+              <div class="field">
+                <label for="pet-nome">Nome do pet</label>
+                <input id="pet-nome" type="text" required maxlength="100" placeholder="Nome do animal">
+              </div>
+              <div class="field">
+                <label for="pet-tutor">Tutor responsável</label>
+                <select id="pet-tutor" required></select>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Salvar pet</button>
+              <button class="btn btn-secondary" type="button" id="btn-cancelar-pet">Limpar</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Pet</th>
+                <th>Tutor</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="pets-tbody"></tbody>
+          </table>
+        </div>
+        <div id="pets-empty" class="empty-state" hidden>Nenhum pet cadastrado.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="720" viewBox="0 0 1100 720" role="img" aria-labelledby="title desc">
+  <title id="title">Diagrama Entidade-Relacionamento da clínica veterinária</title>
+  <desc id="desc">Usuario registra agendamentos; tutor possui pets; cada pet pode aparecer em vários agendamentos.</desc>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #18212f; }
+    .title { font-size: 27px; font-weight: 700; }
+    .entity { fill: #fff; stroke: #2456a6; stroke-width: 2; rx: 12; }
+    .head { fill: #e9f0ff; }
+    .name { font-size: 19px; font-weight: 700; }
+    .field { font-size: 16px; }
+    .key { font-weight: 700; }
+    .rel { stroke: #53657e; stroke-width: 2; fill: none; }
+    .cardinality { font-size: 15px; font-weight: 700; fill: #2456a6; }
+    .relation { font-size: 14px; fill: #53657e; }
+    .legend { font-size: 14px; fill: #53657e; }
+  </style>
+  <text x="550" y="42" text-anchor="middle" class="title">Clínica veterinária — modelo relacional</text>
+
+  <g transform="translate(70 95)">
+    <rect class="entity" width="360" height="215"/>
+    <path class="head" d="M12 0h336a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0Z"/>
+    <text x="180" y="33" text-anchor="middle" class="name">USUARIO</text>
+    <text x="22" y="82" class="field key">PK  id : INT</text>
+    <text x="22" y="116" class="field">nome : VARCHAR(100)</text>
+    <text x="22" y="150" class="field">login : VARCHAR(50), UNIQUE</text>
+    <text x="22" y="184" class="field">senha : VARCHAR(255) — hash bcrypt</text>
+  </g>
+
+  <g transform="translate(670 95)">
+    <rect class="entity" width="360" height="215"/>
+    <path class="head" d="M12 0h336a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0Z"/>
+    <text x="180" y="33" text-anchor="middle" class="name">AGENDAMENTO</text>
+    <text x="22" y="82" class="field key">PK  id : INT</text>
+    <text x="22" y="116" class="field">data : DATETIME</text>
+    <text x="22" y="150" class="field key">FK  usuarioId : INT → usuario.id</text>
+    <text x="22" y="184" class="field key">FK  petId : INT → pet.id</text>
+  </g>
+
+  <g transform="translate(70 405)">
+    <rect class="entity" width="360" height="215"/>
+    <path class="head" d="M12 0h336a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0Z"/>
+    <text x="180" y="33" text-anchor="middle" class="name">TUTOR</text>
+    <text x="22" y="82" class="field key">PK  id : INT</text>
+    <text x="22" y="116" class="field">nome : VARCHAR(150)</text>
+    <text x="22" y="150" class="field">cpf : VARCHAR(255) — cifrado</text>
+    <text x="22" y="184" class="legend">Um tutor pode possuir vários pets.</text>
+  </g>
+
+  <g transform="translate(670 405)">
+    <rect class="entity" width="360" height="215"/>
+    <path class="head" d="M12 0h336a12 12 0 0 1 12 12v38H0V12A12 12 0 0 1 12 0Z"/>
+    <text x="180" y="33" text-anchor="middle" class="name">PET</text>
+    <text x="22" y="82" class="field key">PK  id : INT</text>
+    <text x="22" y="116" class="field">nome : VARCHAR(100)</text>
+    <text x="22" y="150" class="field key">FK  tutorId : INT → tutor.id</text>
+    <text x="22" y="184" class="legend">Um pet pode ter vários agendamentos.</text>
+  </g>
+
+  <path class="rel" d="M430 198H670"/>
+  <text x="446" y="188" class="cardinality">1</text>
+  <text x="646" y="188" class="cardinality">N</text>
+  <text x="550" y="220" text-anchor="middle" class="relation">registra</text>
+
+  <path class="rel" d="M430 512H670"/>
+  <text x="446" y="502" class="cardinality">1</text>
+  <text x="646" y="502" class="cardinality">N</text>
+  <text x="550" y="535" text-anchor="middle" class="relation">possui</text>
+
+  <path class="rel" d="M850 405V310"/>
+  <text x="861" y="393" class="cardinality">1</text>
+  <text x="861" y="330" class="cardinality">N</text>
+  <text x="885" y="360" class="relation">recebe</text>
+
+  <text x="550" y="680" text-anchor="middle" class="legend">PK = chave primária · FK = chave estrangeira · As relações e colunas correspondem ao schema Prisma e ao script SQL.</text>
+</svg>

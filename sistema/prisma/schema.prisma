@@ -1,0 +1,50 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Usuario {
+  id           Int           @id @default(autoincrement())
+  nome         String        @db.VarChar(100)
+  login        String        @unique @db.VarChar(50)
+  senha        String        @db.VarChar(255)
+  agendamentos Agendamento[]
+
+  @@map("usuario")
+}
+
+model Tutor {
+  id   Int    @id @default(autoincrement())
+  nome String @db.VarChar(150)
+  cpf  String @db.VarChar(255)
+  pets Pet[]
+
+  @@map("tutor")
+}
+
+model Pet {
+  id           Int           @id @default(autoincrement())
+  nome         String        @db.VarChar(100)
+  tutorId      Int
+  tutor        Tutor         @relation(fields: [tutorId], references: [id])
+  agendamentos Agendamento[]
+
+  @@index([tutorId])
+  @@map("pet")
+}
+
+model Agendamento {
+  id        Int      @id @default(autoincrement())
+  data      DateTime
+  usuarioId Int
+  petId     Int
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+  pet       Pet      @relation(fields: [petId], references: [id])
+
+  @@index([usuarioId])
+  @@index([petId])
+  @@map("agendamento")
+}
